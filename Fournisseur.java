@@ -1,12 +1,12 @@
 public class Fournisseur {
     private String nom;
     private String prenom;
-    private int code;
+    private String code;
 
     public Fournisseur ( String nom, String prenom) {
         this.nom = nom;
         this.prenom = prenom;
-        this.code = 06122026;
+        this.code = "06122026"; /*J'ai utilise string sinon ca me convertissait en octet.... */
     }
 
     public String getNom() {
@@ -17,7 +17,7 @@ public class Fournisseur {
         return prenom;
     }
 
-    public int getCode(){
+    public String getCode(){
         return code;
     }
 }
