@@ -32,13 +32,15 @@ public class Main {
 
         /*Le fournisseur veut ajouter un produit */
         if (scanner.nextLine() == "A") {
+          System.out.println("Entrez le code du produit : ");
+          String codeProduit = scanner.nextLine();
           System.out.println("Entrez le nom du produit : ");
           String nomProduit = scanner.nextLine();
           System.out.println("Entrez le prix du produit : ");
           float prixProduit = scanner.nextFloat();
           System.out.println("Entrez la quantité du produit : ");
           int quantiteProduit = scanner.nextInt();
-          Produit produit = new Produit(nomProduit, prixProduit, quantiteProduit);
+          Produit produit = new Produit(codeProduit, nomProduit, prixProduit, quantiteProduit);
 
         /*Le fournisseur veut supprimer un produit */
         } else if (scanner.nextLine() == "S") {
@@ -61,6 +63,7 @@ public class Main {
       System.out.println("Réponse non valide. Veuiller répondez (F) pour fournisseur et (C) pour client : "); /*Réponse invalide. On lui demande de refaire le choix */
       reponse = scanner.nextLine();
     }
-
+    scanner.close();
   }
+  
 }
