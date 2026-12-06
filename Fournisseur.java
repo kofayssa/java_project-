@@ -1,5 +1,3 @@
-import java.util.Scanner;
-
 public class Fournisseur {
     private String nom;
     private String prenom;
