@@ -63,13 +63,22 @@ public class Main {
           int quantiteProduit = scanner.nextInt();
           prod = new Produit(codeProduit, nomProduit, prixProduit, quantiteProduit); /*On crée un objet de la class Produit */
           Produits.add(prod); /* On ajoute le produit à la liste */
+          System.out.println("Le produit a été ajouté à la liste. Voici la liste des produits et leurs stocks : " + Produits);
         
         /*Le fournisseur veut supprimer un produit */
-        } else if (reponse3.equals("S")) {
+        } else if (reponse3.equals("S")) { /*reste à compléter......*/
+          System.out.println("Entrez le code du produit à suppriner : ");
+          String codeProduit = scanner.nextLine();
           System.out.println("Entrez le nom du produit à supprimer : ");
           String nomProduit = scanner.nextLine();
-          if (Produits.contains(nomProduit)) { /*On vérifie si le produit existe dans la liste Produits */
-            Produits.remove(nomProduit); /* On retrouve le produti dans la liste. On supprime le produit de la liste */
+          System.out.println("Entrez le prix du produit à suppriner : ");
+          float prixProduit = scanner.nextFloat();
+          System.out.println("Entrez la quanntié restante du produit à suppriner : ");
+          int quantiteProduit = scanner.nextInt();
+          prod = new Produit(codeProduit, nomProduit, prixProduit, quantiteProduit); /*On crée un objet de la class Produit */
+          if (Produits.contains(prod)) { /*On vérifie si le produit existe dans la liste Produits */
+            Produits.remove(prod); /* On retrouve le produti dans la liste. On supprime le produit de la liste */
+            System.out.println("Le produit a été supprimé de la liste. Voici la liste des produits et leurs stocks : " + Produits);
           } else { /*Si on ne trouve pas le produit dans la liste */
             System.out.println("Le produit n'existe pas dans la liste.");/* On affiche ce message */
           }
