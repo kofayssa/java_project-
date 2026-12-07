@@ -29,14 +29,18 @@ public class Main {
           code = scanner.nextLine();
         }
       if (code.equals(fournisseur.getCode())) {/* Code correct, l'utilisateur accède à l'espace fournisseur. */
-        System.out.println("Bienvenue" + fournisseur.getNom() + " " + fournisseur.getPrenom() + " dans l'espace fournisseur. Vous pouvez maintenant effectuer vos modifications sur la liste des produits et leur stock");
+        System.out.println("Bienvenue" + " " + fournisseur.getNom() + " " + fournisseur.getPrenom() + " dans l'espace fournisseur. Vous pouvez maintenant effectuer vos modifications sur la liste des produits et leur stock");
         System.out.println("Voici la liste des produits et leurs stocks : ");
 
-        /* Les modifications possibles : ajouter/ supprimer un produit et modifier le stock d'un produit */
-        System.out.println("Souhaitez vous ajouter ou supprimer ou modifier un produit ? (Répondez (A) pour ajouter, (S) pour supprimer, (M) pour modifier et (N) pour aucun des choix)) : ");
+        System.out.println("Souhaitez vous effectuer une modification ? (Répondez (O) pour oui et (N) pour non) : ");
         String reponse2 = scanner.nextLine();
+
+        while (!reponse2.equals("N")) { /*Le programme répète tant que le fournisseur n'a pas choisi de quitter */
+        /* Les modifications possibles : ajouter/ supprimer un produit et modifier le stock d'un produit */
+        System.out.println("Souhaitez vous ajouter ou supprimer ou modifier un produit ? (Répondez (A) pour ajouter, (S) pour supprimer, (M) pour modifier et (P) pour aucun des choix)) : ");
+        String reponse3 = scanner.nextLine();
         /*Le fournisseur veut ajouter un produit */
-        if (reponse2.equals("A")) {
+        if (reponse3.equals("A")) {
           System.out.println("Entrez le code du produit : ");
           String codeProduit = scanner.nextLine();
           System.out.println("Entrez le nom du produit : ");
@@ -48,24 +52,25 @@ public class Main {
           Produit produit = new Produit(codeProduit, nomProduit, prixProduit, quantiteProduit);
 
         /*Le fournisseur veut supprimer un produit */
-        } else if (reponse2.equals("S")) {
+        } else if (reponse3.equals("S")) {
           System.out.println("Entrez le nom du produit à supprimer : ");
           String nomProduit = scanner.nextLine();
           /* !!! À voir comment supprimer !!! */
-        } else if (reponse2.equals("M")){ /*Le fournisseur veut modifier un produit */
+        } else if (reponse3.equals("M")){ /*Le fournisseur veut modifier un produit */
           System.out.println("Entrez le nom du produit à modifier : ");
             String nomProduit = scanner.nextLine();
             System.out.println("Entrez la nouvelle quantité du produit : ");
             int quantiteProduit = scanner.nextInt();
             /* !!! À voir comment modifier !!! */
-        } else if (reponse2.equals("N")) { /*Le fournisseur choisit de ne rien faire */
-          System.out.println("Vous avez choisi de ne pas modifier la liste de produit. Vous pouvez maintenant quitter l'espace fournisseur.) : ");
+        } else if (reponse3.equals("P")) { /*Le fournisseur choisit de ne rien faire */
+          break; /* On sort de la boucle quand le fournisseur décide de ne plus modifier */
         }
+        } 
+        System.out.println("Vous avez choisi de ne pas modifier la liste de produit. Vous pouvez maintenant quitter l'espace fournisseur. ");
       }
     } else if (reponse.equals("C")) { /* L'utilisateur est un client */
       System.out.println("Bienvenue dans l'espace client. Vous pouvez maintenant consulter la liste des produits et leur stock");
     }
     scanner.close();
   }
-  
 }
