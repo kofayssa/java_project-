@@ -1,8 +1,8 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class Main {    /* modif */
-    public static void main(String[] args) {
+public class Main {    
+    public static void main(String[] args) { /* Création de la liste des produits vendus */
         ArrayList<Produit> produits = new ArrayList<>();
         produits.add(new Produit("A1", "Chocolat", 2.5f, 10));
         produits.add(new Produit("A2", "Chips", 1.5f, 5));
@@ -13,11 +13,13 @@ public class Main {    /* modif */
         System.out.println("Qui êtes-vous ? (Répondez (F) pour fournisseur et (C) pour client)");
         String reponse = scanner.nextLine();
 
+        /* On repose la question jusqu'à obtenir une réponse valide */
         while (!reponse.equals("F") && !reponse.equals("C")) {
             System.out.println("Réponse non valide. Veuillez répondre (F) pour fournisseur et (C) pour client : ");
             reponse = scanner.nextLine();
         }
-
+        
+        /* cas où l'utilisateur est un fournisseur */
         if (reponse.equals("F")) {
             System.out.println("Bienvenue dans l'espace fournisseur. Entrez votre nom : ");
             String nom = scanner.nextLine();
@@ -28,11 +30,14 @@ public class Main {    /* modif */
             System.out.print("Dernière étape de vérification : Veuillez entrer le code fournisseur : ");
             String code = scanner.nextLine();
 
+            /* vérifie la validité du code de sécurité, tant que le code est incorrecte, l'utiliisateur ne peut pas accéder à la modification
+            Ici, le code est : "06122026" */
             while (!code.equals(fournisseur.getCode())) {
                 System.out.println("Le code est incorrect. Veuillez entrer le bon code : ");
                 code = scanner.nextLine();
             }
-/*modif*/
+
+            /* code correcte */
             System.out.println("Bienvenue " + fournisseur.getNom() + " " + fournisseur.getPrenom()
                     + " dans l'espace fournisseur.");
             afficherProduits(produits);
@@ -55,9 +60,9 @@ public class Main {    /* modif */
                         float prixProduit = scanner.nextFloat();
                         System.out.println("Entrez la quantité du produit : ");
                         int quantiteProduit = scanner.nextInt();
-                        scanner.nextLine(); // consommer le retour à la ligne       /* modif*/
+                        scanner.nextLine(); // conserver le retour à la ligne       
 
-                        // Vérifier que le code n'existe pas déjà           /* modif*/
+                        // Vérifier que le code n'existe pas déjà          
                         if (trouverProduit(produits, codeProduit) != null) {
                             System.out.println("Un produit avec ce code existe déjà !");
                         } else {
@@ -69,7 +74,7 @@ public class Main {    /* modif */
                     }
                     afficherProduits(produits);
 
-                /* --- SUPPRIMER --- */          /* modif*/
+                /* --- SUPPRIMER --- */          
                 } else if (reponse3.equals("S")) {
                     System.out.println("Entrez le code du produit à supprimer : ");
                     String codeProduit = scanner.nextLine();
@@ -83,12 +88,10 @@ public class Main {    /* modif */
                     }
                     afficherProduits(produits);
 
-                /* ---  le fournisseur veut modifier --- */
+                /* ---  le fournisseur veut modifier le stock d'un produit --- */
                 } else if (reponse3.equals("M")) {
                     System.out.println("Entrez le code du produit à modifier : ");
                     String codeProduit = scanner.nextLine();
-/* j modf*/
-
                     Produit p = trouverProduit(produits, codeProduit);
                     if (p != null) {
                         System.out.println("Entrez la nouvelle quantité : ");
@@ -118,14 +121,19 @@ public class Main {    /* modif */
             System.out.println("Bienvenue dans l'espace client.");
             afficherProduits(produits);
             Produit p;
-            do {
-            System.out.println("Veuillez saisir le code du produit que vous souhaitez acheter :");
-            String CodeProduit = scanner.nextLine();
-            p = trouverProduit(produits,CodeProduit); }
-            while (p == null); 
-              System.out.println("Montant à payer : " + p.getPrix());
+            do {  /*Le client doit choisir un produit dont le stock est disponible ( > 0) */
+              do { /*le client doit obligatoirement choisir un produit existant dans la liste des produits fournies */
+              System.out.println("Veuillez saisir le code du produit que vous souhaitez acheter :");
+              String CodeProduit = scanner.nextLine();
+              p = trouverProduit(produits,CodeProduit); }
+              while (p == null); }
+              while (p.getQuantite() == 0);
+ 
+              System.out.println("Montant à payer : " + p.getPrix()); /* affichage du montant à payer */
               System.out.println("Souhaitez-vous régler par Carte (C) ou par Espèce (E) ?");
               String r = scanner.nextLine();
+
+              /* paiement par Espèce */
               if (r.equals("E")) {
                 System.out.println("Insérer votre solde :");
                 double solde = scanner.nextDouble();
@@ -133,15 +141,19 @@ public class Main {    /* modif */
                 if (soldeV.payer(p.getPrix())) {
                   System.out.println("Paiement accepté");
                   System.out.println("Monnaie rendue : " + soldeV.rendreMonnaie());
+                  p.decrementerStock();
                 } else {
                   System.out.println("Paiement refusé");
-                  System.out.println("Monnaie rendue :  " + soldeV.rendreMonnaie());
+                  System.out.println("Monnaie rendue : " + soldeV.rendreMonnaie());
                 }
+              
+              /* paiement par Carte (on considère le paiement par carte est toujours accepté) */
               } else if (r.equals("C")) {
                 System.out.println("Entrez les numéros de votre carte bancaire : ");
                 String numero = scanner.nextLine();
                 CarteBancaire num = new CarteBancaire(numero);
                 num.payer(p.getPrix());
+                p.decrementerStock();
               }
 
             }
