@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Comparator; //utiliser pour comparer les éléments de la liste afin de les classés dans l'ordre des codes des produits
 
 public class Main {    
     public static void main(String[] args) { /* Création de la liste des produits vendus */
@@ -67,6 +68,7 @@ public class Main {
                             System.out.println("Un produit avec ce code existe déjà !");
                         } else {
                             produits.add(new Produit(codeProduit, nomProduit, prixProduit, quantiteProduit));
+                            produits.sort(Comparator.comparing(Produit::getCode));
                             System.out.println("Produit ajouté.");
                         }
                     } catch (IllegalArgumentException e) {
