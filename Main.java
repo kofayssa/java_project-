@@ -147,7 +147,7 @@ public class Main {
                   System.out.println("Monnaie rendue : " + soldeV.rendreMonnaie());
                 }
               
-              /* paiement par Carte (on considère le paiement par carte est toujours accepté) */
+              /* paiement par Carte (on considère que le paiement par carte est toujours accepté) */
               } else if (r.equals("C")) {
                 System.out.println("Entrez les numéros de votre carte bancaire : ");
                 String numero = scanner.nextLine();
