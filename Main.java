@@ -138,7 +138,10 @@ public class Main {    /* modif */
                   System.out.println("Monnaie rendue :  " + soldeV.rendreMonnaie());
                 }
               } else if (r.equals("C")) {
-
+                System.out.println("Entrez les numéros de votre carte bancaire : ");
+                String numero = scanner.nextLine();
+                CarteBancaire num = new CarteBancaire(numero);
+                num.payer(p.getPrix());
               }
 
             }
