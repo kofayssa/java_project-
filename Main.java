@@ -68,7 +68,7 @@ public class Main {
                             System.out.println("Un produit avec ce code existe déjà !");
                         } else {
                             produits.add(new Produit(codeProduit, nomProduit, prixProduit, quantiteProduit));
-                            produits.sort(Comparator.comparing(Produit::getCode));
+                            produits.sort(Comparator.comparing(Produit::getCode)); //Trier les produits dans l'ordre de leur code
                             System.out.println("Produit ajouté.");
                         }
                     } catch (IllegalArgumentException e) {
